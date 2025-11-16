@@ -44,10 +44,10 @@ from io import BytesIO
 # ===========================
 SAMPLE_RATE = 16000
 SIMILARITY_THRESHOLD = 0.7  # 70% threshold
-AUDIO_FILES_DIR = r"C:\Users\jo\Desktop\coding\quran plus accountant\audio_files_Hudhaify"
-RECORDINGS_DIR = r"C:\Users\jo\Desktop\coding\quran plus accountant\user_recordings"
-QURAN_TEXT_FILE = r"C:\Users\jo\Desktop\coding\quran plus accountant\Txt files\quran-simple-clean.txt"
-QURAN_DISPLAY_FILE = r"C:\Users\jo\Desktop\coding\quran plus accountant\Txt files\quran-simple-min.txt"
+AUDIO_FILES_DIR = ""
+RECORDINGS_DIR = ""
+QURAN_TEXT_FILE = ""
+QURAN_DISPLAY_FILE ="" 
 MODEL_ID = "yousifgamalo/quran-s-finetuned"
 EVERYAYAH_BASE = "https://everyayah.com/data"
 
@@ -828,4 +828,5 @@ stopBtn.addEventListener("click", () => { stopRequested = true; });
 })();""")
     
     uvicorn.run(app, host="127.0.0.1", port=8000, reload=False)
+
 
