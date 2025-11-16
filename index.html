@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quran Practice</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 0; background:#f3f4f6; }
+    .wrapper { min-height: 100vh; display:flex; align-items: flex-start; justify-content: center; padding: 32px; }
+    .container { width: 100%; max-width: 1100px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 16px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .row > * { flex: 1 1 160px; }
+    label { display:block; font-weight:600; margin-bottom:6px; }
+    input { width: 100%; padding: 8px 10px; border:1px solid #e2e8f0; border-radius:8px; }
+    select { width: 100%; padding: 8px 10px; border:1px solid #e2e8f0; border-radius:8px; }
+    button { padding: 12px 18px; border: 0; border-radius: 10px; background: #6366f1; color: white; cursor: pointer; font-weight: 700; font-size: 16px; }
+    button.secondary { background: #ef4444; }
+    h2 { font-size: 28px; margin: 8px 0 16px 0; color:#111827; }
+    .status { line-height: 1.8; font-size: 18px; }
+    .status strong { font-size: 20px; }
+    .pass { color: #047857; font-weight: 800; }
+    .fail { color: #991b1b; font-weight: 800; }
+    /* Highlight for current ayah in madina page */
+    .ayah-highlight { background: #fde68a; box-shadow: inset 0 0 0 2px #f59e0b; border-radius: 3px; }
+    /* Invisible ink for memorize mode */
+    .ink-invisible { color: transparent !important; }
+  </style>
+  <script type="text/javascript" src="https://unpkg.com/quran-madina-html"></script>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="container">
+      <h2>🕌 Quran Practice</h2>
+      <div class="card">
+        <div class="row">
+          <div><label>Surah</label><input id="surah" type="number" min="1" max="114" value="1"></div>
+          <div><label>Start Ayah</label><input id="startAyah" type="number" min="1" value="1"></div>
+          <div><label>End Ayah (0=last)</label><input id="endAyah" type="number" min="0" value="0"></div>
+          <div><label>Max Attempts</label><input id="maxAttempts" type="number" min="1" max="10" value="3"></div>
+        </div>
+        <div style="margin-top:12px">
+          <button id="startBtn">Start Practice</button>
+          <button id="stopBtn" class="secondary" style="display:none">Stop</button>
+        </div>
+      </div>
+      <div class="card status" id="status">Idle.</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-weight:700;color:#111827">Madina Page</div>
+          <div id="madinaPageMeta" style="font-size:12px;color:#6b7280"></div>
+        </div>
+        <div id="madinaPageWrap" style="overflow:auto; display:flex; justify-content:center;">
+          <div id="madinaPageScale" style="transform:scale(1.6); transform-origin: top center; width:fit-content; margin:0 auto;">
+            <quran-madina-html id="madinaPage"></quran-madina-html>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p style="margin:0; font-size:14px; line-height:1.7; color:#374151;">
+          By using this app, you help develop open‑source models, helping everyone learn the Quran:
+          <a href="https://huggingface.co/yousifgamalo/quran-s-finetuned" target="_blank" rel="noopener">
+            yousifgamalo/quran-s-finetuned
+          </a>.
+        </p>
+      </div>
+      <script src="/static/main.js"></script>
+    </div>
+  </div>
+</body>
+</html>
