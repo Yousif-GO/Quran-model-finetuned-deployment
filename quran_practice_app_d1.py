@@ -46,8 +46,8 @@ SAMPLE_RATE = 16000
 SIMILARITY_THRESHOLD = 0.7  # 70% threshold
 AUDIO_FILES_DIR = ""
 RECORDINGS_DIR = ""
-QURAN_TEXT_FILE = ""
-QURAN_DISPLAY_FILE ="" 
+QURAN_TEXT_FILE = os.path.join(os.path.dirname(__file__), "quran-simple-clean.txt")
+QURAN_DISPLAY_FILE = os.path.join(os.path.dirname(__file__), "quran-simple-clean.txt")
 MODEL_ID = "yousifgamalo/quran-s-finetuned"
 EVERYAYAH_BASE = "https://everyayah.com/data"
 
